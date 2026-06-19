@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎾 网球学习笔记 · 第11课 · 吴教练首课 · 2026-06-19</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #0f1419;
+    --bg-soft: #161b22;
+    --card: #1c2128;
+    --card-hover: #22262e;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-dim: #8b949e;
+    --text-muted: #6e7681;
+    --accent: #d4ff4f;       /* 网球黄绿 */
+    --accent-2: #c1ff72;
+    --accent-dim: #5a7a1f;
+    --forehand: #ff7b72;     /* 正手·红 */
+    --backhand: #79c0ff;     /* 反手·蓝 */
+    --theory: #d2a8ff;       /* 理论·紫 */
+    --warn: #ffa657;
+    --ok: #7ee787;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .mono {
+    font-family: "SF Mono", "JetBrains Mono", Consolas, Monaco, monospace;
+  }
+
+  /* ============ 布局 ============ */
+  .layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    max-width: 1280px;
+    margin: 0 auto;
+    gap: 32px;
+    padding: 32px 24px 80px;
+  }
+
+  /* ============ 侧边栏 ============ */
+  .sidebar {
+    position: sticky;
+    top: 32px;
+    align-self: start;
+    max-height: calc(100vh - 64px);
+    overflow-y: auto;
+    padding-right: 8px;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  .side-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-muted);
+    margin: 24px 0 12px;
+  }
+  .side-title:first-child { margin-top: 0; }
+
+  .nav-link {
+    display: block;
+    padding: 7px 12px;
+    color: var(--text-dim);
+    text-decoration: none;
+    border-radius: 6px;
+    font-size: 14px;
+    transition: all 0.15s;
+    border-left: 2px solid transparent;
+  }
+  .nav-link:hover {
+    color: var(--text);
+    background: var(--card);
+    border-left-color: var(--accent);
+  }
+
+  .progress-item { margin: 10px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--text-dim);
+    margin-bottom: 4px;
+  }
+  .progress-bar {
+    height: 5px;
+    background: var(--bg-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+    border-radius: 3px;
+    transition: width 0.6s ease;
+  }
+  .progress-fill.forehand { background: linear-gradient(90deg, #6e2d2a, var(--forehand)); }
+  .progress-fill.backhand { background: linear-gradient(90deg, #1f4a73, var(--backhand)); }
+  .progress-fill.theory   { background: linear-gradient(90deg, #4a3a6e, var(--theory)); }
+
+  /* ============ 主内容 ============ */
+  .main { min-width: 0; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #1a2b0e 0%, #0f1419 60%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 40px 36px;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: "🎾";
+    position: absolute;
+    font-size: 280px;
+    right: -40px;
+    top: -60px;
+    opacity: 0.06;
+    transform: rotate(-15deg);
+  }
+  .hero-tag {
+    display: inline-block;
+    padding: 4px 12px;
+    background: rgba(212,255,79,0.12);
+    color: var(--accent);
+    border: 1px solid rgba(212,255,79,0.3);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 .em {
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-quote {
+    font-size: 16px;
+    color: var(--text-dim);
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    margin: 20px 0;
+    font-style: italic;
+    line-height: 1.7;
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 24px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 6px; }
+
+  /* Section */
+  .section {
+    margin-bottom: 36px;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .section-num {
+    width: 32px; height: 32px;
+    display: grid; place-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .section-title {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .section-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-left: auto;
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+    transition: all 0.2s;
+  }
+  .card:hover { background: var(--card-hover); border-color: var(--accent-dim); }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card.forehand .card-title { color: var(--forehand); }
+  .card.backhand .card-title { color: var(--backhand); }
+  .card.theory   .card-title { color: var(--theory); }
+
+  /* Table */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 14px;
+  }
+  th {
+    text-align: left;
+    padding: 10px 12px;
+    background: var(--bg-soft);
+    color: var(--text-dim);
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid var(--border);
+  }
+  th:first-child { border-top-left-radius: 8px; }
+  th:last-child  { border-top-right-radius: 8px; }
+  td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(212,255,79,0.03); }
+
+  /* Compare columns */
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 14px 0;
+  }
+  .compare > div {
+    padding: 16px 18px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .compare .old { background: rgba(255,123,114,0.05); border-color: rgba(255,123,114,0.2); }
+  .compare .new { background: rgba(212,255,79,0.05); border-color: rgba(212,255,79,0.25); }
+  .compare h4 {
+    font-size: 13px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .compare .old h4 { color: var(--forehand); }
+  .compare .new h4 { color: var(--accent); }
+  .compare ul { list-style: none; padding-left: 0; }
+  .compare li {
+    padding: 4px 0 4px 18px;
+    position: relative;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+  .compare li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--text-muted);
+  }
+
+  /* Mantra / 口诀 */
+  .mantra {
+    background: linear-gradient(135deg, rgba(212,255,79,0.08), rgba(212,255,79,0.02));
+    border: 1px dashed var(--accent-dim);
+    border-radius: 10px;
+    padding: 14px 20px;
+    margin: 12px 0;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--accent);
+    letter-spacing: 2px;
+  }
+  .mantra.forehand { color: var(--forehand); border-color: rgba(255,123,114,0.4); background: linear-gradient(135deg, rgba(255,123,114,0.08), rgba(255,123,114,0.02)); }
+  .mantra.backhand { color: var(--backhand); border-color: rgba(121,192,255,0.4); background: linear-gradient(135deg, rgba(121,192,255,0.08), rgba(121,192,255,0.02)); }
+
+  /* Flow diagram */
+  .flow {
+    background: var(--bg-soft);
+    border-radius: 10px;
+    padding: 18px;
+    margin: 12px 0;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 13px;
+    color: var(--text-dim);
+    line-height: 1.9;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* Callout */
+  .callout {
+    background: rgba(210,168,255,0.06);
+    border-left: 3px solid var(--theory);
+    padding: 14px 18px;
+    border-radius: 0 8px 8px 0;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .callout.warn { background: rgba(255,166,87,0.06); border-left-color: var(--warn); }
+  .callout.ok   { background: rgba(126,231,135,0.06); border-left-color: var(--ok); }
+  .callout strong { color: var(--text); }
+
+  /* Aha */
+  .aha {
+    background: linear-gradient(135deg, rgba(212,255,79,0.1), rgba(193,255,114,0.04));
+    border: 1px solid rgba(212,255,79,0.3);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin: 14px 0;
+    position: relative;
+  }
+  .aha-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  .aha-text {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* Radar */
+  .radar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 24px;
+    margin: 10px 0;
+  }
+  .radar-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+  }
+  .radar-name { width: 90px; color: var(--text-dim); }
+  .radar-dots {
+    flex: 1;
+    display: flex;
+    gap: 3px;
+  }
+  .dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--border);
+  }
+  .dot.on { background: var(--accent); box-shadow: 0 0 8px rgba(212,255,79,0.5); }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    padding: 0;
+  }
+  .checklist li {
+    padding: 8px 0 8px 28px;
+    position: relative;
+    font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .checklist li::before {
+    content: "☐";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 16px;
+  }
+
+  /* Highlight */
+  .hl { color: var(--accent); font-weight: 600; }
+  .hl-fh { color: var(--forehand); font-weight: 600; }
+  .hl-bh { color: var(--backhand); font-weight: 600; }
+  .hl-th { color: var(--theory); font-weight: 600; }
+
+  strong { color: var(--text); }
+  em { color: var(--text-dim); font-style: italic; }
+
+  p { margin: 8px 0; color: var(--text-dim); }
+  p strong { color: var(--text); }
+
+  ul { padding-left: 20px; margin: 8px 0; }
+  ul li { padding: 3px 0; color: var(--text-dim); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; padding: 20px 16px 60px; }
+    .sidebar { position: static; max-height: none; }
+    .compare { grid-template-columns: 1fr; }
+    .radar { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- ========== 侧边栏 ========== -->
+  <aside class="sidebar">
+    <div class="side-title">⚑ 导航</div>
+    <a class="nav-link" href="#hero">           🎾 本课概要   </a>
+    <a class="nav-link" href="#background">     📋 背景对比   </a>
+    <a class="nav-link" href="#stability">      🧩 稳定性原理 </a>
+    <a class="nav-link" href="#learning">       🧠 学习方法论 </a>
+    <a class="nav-link" href="#forehand">       🎯 正手       </a>
+    <a class="nav-link" href="#backhand">       🎯 反手       </a>
+    <a class="nav-link" href="#aha">            ⚡ Aha Moment </a>
+    <a class="nav-link" href="#radar">          📊 自评雷达   </a>
+    <a class="nav-link" href="#next">           🎯 下次重点   </a>
+
+    <div class="side-title">🗺️ 学习地图</div>
+    <div class="progress-item">
+      <div class="progress-label"><span>🎯 正手</span><span>30%</span></div>
+      <div class="progress-bar"><div class="progress-fill forehand" style="width:30%"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>🎯 反手</span><span>10%</span></div>
+      <div class="progress-bar"><div class="progress-fill backhand" style="width:10%"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>⏳ 发球</span><span>0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>⏳ 网前</span><span>0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>🦶 步法</span><span>10%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:10%"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>⚔️ 战术</span><span>0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:0%"></div></div>
+    </div>
+    <div class="progress-item">
+      <div class="progress-label"><span>🧠 理论</span><span>40%</span></div>
+      <div class="progress-bar"><div class="progress-fill theory" style="width:40%"></div></div>
+    </div>
+
+    <div class="side-title">📚 课程</div>
+    <a class="nav-link" href="#" style="color:var(--text-muted)">1–10 · 旧教练</a>
+    <a class="nav-link" href="#hero" style="color:var(--accent)">11 · 吴教练首课 ★</a>
+  </aside>
+
+  <!-- ========== 主内容 ========== -->
+  <main class="main">
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+      <span class="hero-tag">SESSION #11 · 2026-06-19 · 吴教练首课</span>
+      <h1>从「<span class="em">归纳法</span>」到「<span class="em">演绎法</span>」<br>的转折点</h1>
+      <div class="hero-quote">
+        前十节课我是「瞎猫碰死耗子」的归纳法——打出来好球就以为下次会更好；<br>
+        今天吴教练从 0 到 1 帮我搭建框架，学习方式切换成「演绎法」。
+      </div>
+      <div class="hero-meta">
+        <span>⏱ 60 min</span>
+        <span>🎯 框架重建 / 稳定性 / 正反手原理</span>
+        <span>🤩 心情：通透</span>
+      </div>
+    </section>
+
+    <!-- 背景 -->
+    <section class="section" id="background">
+      <div class="section-header">
+        <div class="section-num">0</div>
+        <div class="section-title">背景：两种教学风格的切换</div>
+      </div>
+
+      <div class="compare">
+        <div class="old">
+          <h4>🔴 前 10 课 · 旧教练</h4>
+          <ul>
+            <li>启发式 · 意象词汇</li>
+            <li>"拍子要往前挥"——<strong>不告诉你怎么才能往前挥</strong></li>
+            <li>我进步大，但靠自查自纠看视频</li>
+            <li>10 个球打出 1 个好球，<strong>靠状态</strong></li>
+            <li>方法：<span class="hl-fh">归纳法（摸出来）</span></li>
+          </ul>
+        </div>
+        <div class="new">
+          <h4>🟢 第 11 课 · 吴教练</h4>
+          <ul>
+            <li>理论 + 原理拆解</li>
+            <li>"<strong>怎么才能往前挥</strong>"——讲清原理</li>
+            <li>从头分析动作，重建框架</li>
+            <li>目标：<strong>高重复度</strong>保持好球</li>
+            <li>方法：<span class="hl">演绎法（推出来）</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout warn">
+        <strong>痛点诊断：</strong>之前没有"打球的准则"，状态好就打得好，状态差就垮——本质是<em>缺框架</em>。
+      </div>
+    </section>
+
+    <!-- 稳定性 -->
+    <section class="section" id="stability">
+      <div class="section-header">
+        <div class="section-num">1</div>
+        <div class="section-title">核心认知 · 稳定性原理</div>
+        <div class="section-sub">上下半身的统一</div>
+      </div>
+
+      <div class="card theory">
+        <div class="card-title">🔑 金句</div>
+        <p style="font-size:17px;color:var(--text);font-weight:500;text-align:center;padding:8px 0">
+          手和脚只要都稳定，球就一定是稳定的。
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🏗️ 力量传导链</div>
+<div class="flow">       ┌─────────────────┐
+       │   上半身稳定      │ ← 不弯腰够球
+       │  （转体、肩、臂） │ ← 屈髋屈膝调高低
+       └────────▲────────┘
+                │ 力量传递
+       ┌────────┴────────┐
+       │   下半身稳定      │ ← 双脚分开要大
+       │ （步法、蓄力、踩）│ ← 侧身到位
+       └─────────────────┘</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">📐 四个稳定维度</div>
+        <table>
+          <thead><tr><th>#</th><th>维度</th><th>要点</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>高低调节</strong></td><td>屈髋屈膝调重心，<span class="hl-fh">绝不能弯腰够球</span></td></tr>
+            <tr><td>2</td><td><strong>左右判断</strong></td><td>正手用<span class="hl-fh">左手指球</span>；反手用<span class="hl-bh">肩对球</span>留空间</td></tr>
+            <tr><td>3</td><td><strong>上下传导</strong></td><td>下半身稳 → 力传上半身 → 上半身才稳；上半身晃多半是下半身没侧身到位</td></tr>
+            <tr><td>4</td><td><strong>例外佐证</strong></td><td>有人跳起来打都很稳——因为<span class="hl-th">上半身稳定</span>能补偿脚下不稳</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="aha">
+        <div class="aha-label">💡 我的顿悟</div>
+        <div class="aha-text">
+          之前时灵时不灵，肯定是某个环节失稳——<br>
+          很可能下半身没侧身到位 → 转体卡住 → 上半身晃。
+        </div>
+      </div>
+
+      <div class="callout ok">
+        <strong>诊断口诀：</strong>打不好了，<span class="hl">先从脚上找问题</span>。
+      </div>
+    </section>
+
+    <!-- 学习方法 -->
+    <section class="section" id="learning">
+      <div class="section-header">
+        <div class="section-num">2</div>
+        <div class="section-title">学习方法论 · 平台期 &gt; 盲目进步</div>
+        <div class="section-sub">演绎法 + 平台期</div>
+      </div>
+
+      <div class="card theory">
+        <div class="card-title">🔑 金句</div>
+        <p style="font-size:17px;color:var(--text);font-weight:500;text-align:center;padding:8px 0">
+          打好一个球后，不要想着"下次更好"，<br>
+          而是<span class="hl">高重复度地保持当前感受</span>。
+        </p>
+      </div>
+
+      <div class="compare">
+        <div class="old">
+          <h4>❌ 旧误区</h4>
+<div class="flow" style="font-size:12px">打出一个好球
+   ↓
+"下次要比这更好"
+   ↓
+动作再次变形
+   ↓
+回到原点</div>
+        </div>
+        <div class="new">
+          <h4>✅ 新策略</h4>
+<div class="flow" style="font-size:12px">打出一个好球
+   ↓
+"保持这种身体感受"
+   ↓
+高度复现当前状态
+   ↓
+中断→再打→仍能复现
+   ↓
+✅ 真正掌握</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✅ 真正掌握的检验标准</div>
+<div class="flow">教练看你打出一个好球
+    ↓
+教练中断你（不让你继续打）
+    ↓
+过一会儿再让你打
+    ↓
+你还能复现刚才那个感受？
+    ├─ 是 → ✅ 真正掌握了
+    └─ 否 → ❌ 只是碰巧，继续练</div>
+      </div>
+
+      <div class="callout warn">
+        <strong>⚠️ 核心警告：</strong>当前身体能力只允许你做到这个程度。不要用"想进步"去逼身体超出能力——结果只会让动作变形。
+      </div>
+    </section>
+
+    <!-- 正手 -->
+    <section class="section" id="forehand">
+      <div class="section-header">
+        <div class="section-num" style="color:var(--forehand)">F</div>
+        <div class="section-title">正手 Forehand</div>
+        <div class="section-sub">refining · 30%</div>
+      </div>
+
+      <div class="mantra forehand">右下  →  左上  ↗</div>
+
+      <div class="card forehand">
+        <div class="card-title">🔑 核心要领</div>
+        <table>
+          <thead><tr><th>#</th><th>要点</th><th>细节</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>左手辅助拉拍头</strong></td><td>从跑动开始就用左手把拍头拉到身侧</td></tr>
+            <tr><td>2</td><td><strong>左手三作用</strong></td><td>① 帮助转体彻底 ② 蓄力 ③ <span class="hl-fh">调节击球高度</span></td></tr>
+            <tr><td>3</td><td><strong>左手判断高度</strong></td><td>来球多高，左手就扶到差不多多高</td></tr>
+            <tr><td>4</td><td><strong>右脚像弹簧</strong></td><td>刻意用右脚踩下去蓄力，作为<span class="hl-fh">发力起始信号</span></td></tr>
+            <tr><td>5</td><td><strong>左手瞄球+转体</strong></td><td>挥出去，从右下到左上</td></tr>
+            <tr><td>6</td><td><strong>重心稳定</strong></td><td>跑动时<span class="hl-fh">先蹲低</span>，不要看到低球再降重心</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card forehand">
+        <div class="card-title">⚙️ 动作框架</div>
+<div class="flow">跑动（左手拉拍头 + 蹲低）
+   ↓
+右脚踩地蓄力（弹簧）
+   ↓
+左手瞄球 + 判断高度
+   ↓
+转体（侧身到位才不卡）
+   ↓
+挥拍：右下 → 左上 ↗
+   ↓
+随挥</div>
+      </div>
+    </section>
+
+    <!-- 反手 -->
+    <section class="section" id="backhand">
+      <div class="section-header">
+        <div class="section-num" style="color:var(--backhand)">B</div>
+        <div class="section-title">反手 Backhand</div>
+        <div class="section-sub">learning · 10% · 最弱项</div>
+      </div>
+
+      <div class="mantra backhand">左下  →  右上  ↗</div>
+
+      <div class="card backhand">
+        <div class="card-title">🔑 核心要领</div>
+        <table>
+          <thead><tr><th>#</th><th>要点</th><th>细节</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td><strong>右手辅助调高度</strong></td><td>反手对应正手的"左手辅助"——用右手把拍头扶到合适高度</td></tr>
+            <tr><td>2</td><td><strong>引拍一次到位</strong></td><td><span class="hl-bh">不能先升后降</span>——会让动作冗余、轨迹不对</td></tr>
+            <tr><td>3</td><td><strong>拍头低于球击打</strong></td><td>在合适时机，拍头要比球低</td></tr>
+            <tr><td>4</td><td><strong>肩对球留空间</strong></td><td>用肩对着球，留出击球空间</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card backhand">
+        <div class="card-title">⚠️ 已识别的错误</div>
+        <table>
+          <thead><tr><th>错误</th><th>纠正</th></tr></thead>
+          <tbody>
+            <tr><td>引拍后拍头翘起</td><td>引拍高度一次到位，刻意控制</td></tr>
+            <tr><td>引拍有"二次调整"</td><td>简化动作，一次到合适高度</td></tr>
+            <tr><td><span class="hl-bh">盯球不好</span></td><td>待解决——可能与节奏信号缺失有关</td></tr>
+            <tr><td><span class="hl-bh">球晚打、被挤到同侧</span></td><td>待解决——疑与左腿踩地时机有关</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card backhand">
+        <div class="card-title">🤔 待解决问题（下次课确认）</div>
+        <p style="margin-bottom:10px"><strong>疑点：为什么反手总是晚打 + 盯球差？</strong></p>
+<div class="flow">正手的发力链条（已掌握）：
+   右脚踩 → 转胯 → 左手跟胸椎转 → 出拍
+   ↑
+   有明确的"踩"作为起始信号
+
+反手可能缺了什么？
+   左腿没有主动踩地蓄力？
+       ↓
+   纯靠身体主动转胯
+       ↓
+   没有"踩"作为节奏起点
+       ↓
+   没法和盯球统一时机
+       ↓
+   节奏乱 → 晚打 → 被挤</div>
+        <p style="margin-top:12px"><strong>下次课问赵亮：</strong></p>
+        <ul class="checklist">
+          <li>反手是不是也应该用左腿踩地作为发力起始信号？</li>
+          <li>反手的"踩-转-出拍"节奏链条应该是什么样的？</li>
+          <li>如何把盯球和踩地的时机统一起来？</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Aha -->
+    <section class="section" id="aha">
+      <div class="section-header">
+        <div class="section-num">⚡</div>
+        <div class="section-title">Aha Moment</div>
+      </div>
+      <div class="aha">
+        <div class="aha-label">💎 今天最大的顿悟</div>
+        <div class="aha-text">
+          "为什么我时灵时不灵"——因为缺一个稳定的锚点。<br><br>
+          <span class="hl">下半身（踩+侧身）就是那个锚。</span><br>
+          下半身稳了，上半身才能稳，球才稳。<br><br>
+          这就是为什么有的人跳着打都稳——<br>
+          上半身稳能补偿脚下不稳。
+        </div>
+      </div>
+    </section>
+
+    <!-- 雷达 -->
+    <section class="section" id="radar">
+      <div class="section-header">
+        <div class="section-num">📊</div>
+        <div class="section-title">自评雷达</div>
+      </div>
+      <div class="card">
+        <div class="radar">
+          <div class="radar-item"><span class="radar-name">力量</span><div class="radar-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
+          <div class="radar-item"><span class="radar-name">控制</span><div class="radar-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+          <div class="radar-item"><span class="radar-name">步法</span><div class="radar-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+          <div class="radar-item"><span class="radar-name">稳定</span><div class="radar-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>
+          <div class="radar-item"><span class="radar-name">意识</span><div class="radar-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span><span class="dot"></span></div></div>
+          <div class="radar-item"><span class="radar-name">理论理解</span><div class="radar-dots"><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot on"></span><span class="dot"></span></div></div>
+        </div>
+        <p style="margin-top:14px;font-size:13px"><em>理论理解 4 分是今天最大的收获——框架建立起来了。</em></p>
+      </div>
+    </section>
+
+    <!-- 下次重点 -->
+    <section class="section" id="next">
+      <div class="section-header">
+        <div class="section-num">🎯</div>
+        <div class="section-title">下次课重点</div>
+      </div>
+      <div class="card">
+        <ul class="checklist">
+          <li><strong>反手</strong>：确认左腿踩地蓄力的时机问题</li>
+          <li><strong>反手</strong>：引拍高度一次到位，不要二次调整</li>
+          <li><strong>正手</strong>：跑动中就用左手拉拍头 + 先蹲低保持重心</li>
+          <li><strong>核心心态</strong>：打出好球后保持感受，不要追进步</li>
+        </ul>
+      </div>
+
+      <div class="callout">
+        <strong>📎 附件建议：</strong>下次课录一段反手引拍高度的视频，对比"一次到位 vs 二次调整"的区别。
+      </div>
+    </section>
+
+    <p style="text-align:center;color:var(--text-muted);font-size:12px;margin-top:40px">
+      🎾 Tennis Notes · Session 11 · 2026-06-19 · 教练：吴教练
+    </p>
+
+  </main>
+</div>
+
+</body>
+</html>
